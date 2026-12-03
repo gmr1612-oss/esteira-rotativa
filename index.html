@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081321">
+<title>Esteira Rotativa</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #081321;
+  --panel: #111f32;
+  --panel2: #192b42;
+  --border: #293d56;
+  --text: #f3f6fb;
+  --muted: #91a4bd;
+  --blue: #39a5ff;
+  --green: #31d583;
+  --red: #ff5c69;
+  --yellow: #ffc247;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding-bottom: 85px;
+}
+
+.app {
+  max-width: 480px;
+  margin: auto;
+  padding: 18px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 25px;
+  gap: 8px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+  letter-spacing: .8px;
+}
+
+.connection {
+  background: #29364a;
+  color: var(--yellow);
+  border-radius: 20px;
+  padding: 9px 10px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: appear .2s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(5px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  font-weight: bold;
+  margin: 22px 0 11px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 13px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .8px;
+  margin-bottom: 9px;
+}
+
+.state-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.state {
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--yellow);
+}
+
+.state.on {
+  color: var(--green);
+}
+
+.pill {
+  background: #303d51;
+  color: #bdcadd;
+  border-radius: 20px;
+  padding: 7px 10px;
+  font-size: 10px;
+}
+
+.pill.green {
+  background: #153e30;
+  color: var(--green);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  min-width: 0;
+}
+
+.stat-number {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.stat-caption {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+button {
+  border: none;
+  border-radius: 11px;
+  padding: 14px;
+  width: 100%;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 9px;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.btn-start {
+  background: #138b55;
+  color: white;
+}
+
+.btn-stop {
+  background: #a52e3c;
+  color: white;
+}
+
+.btn-blue {
+  background: #176ac0;
+  color: white;
+}
+
+.btn-secondary {
+  background: #263a54;
+  color: white;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.sensor-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sensor-row:last-child {
+  border: none;
+  padding-bottom: 0;
+}
+
+.sensor-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.sensor-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #263a54;
+  font-size: 18px;
+}
+
+.sensor-value {
+  text-align: right;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sensor-value.detected {
+  color: var(--green);
+}
+
+.result {
+  background: #133b30;
+  border: 1px solid #267653;
+  border-radius: 13px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.result-destination {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--green);
+  margin: 5px 0;
+}
+
+select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  background: #0b192a;
+  color: white;
+  border: 1px solid var(--border);
+  margin: 8px 0 13px;
+  font-size: 14px;
+}
+
+.reservoir {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px;
+}
+
+.reservoir-name {
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.reservoir-count {
+  font-size: 27px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.reservoir-rule {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.bar-bg {
+  height: 7px;
+  background: #293b53;
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  width: 0;
+  border-radius: 10px;
+  background: var(--blue);
+  transition: width .3s;
+}
+
+.chart-row {
+  margin: 14px 0;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.chart-track {
+  height: 11px;
+  border-radius: 10px;
+  background: #293b53;
+  overflow: hidden;
+}
+
+.chart-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 10px;
+  transition: width .3s;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.history-item:last-child {
+  border: none;
+}
+
+.history-item strong {
+  color: var(--green);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 18px 5px;
+}
+
+.connection-box {
+  text-align: center;
+  padding: 22px 10px;
+}
+
+.wifi-icon {
+  font-size: 43px;
+  margin-bottom: 14px;
+}
+
+.address {
+  background: #0b192a;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 14px;
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.rule-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.rule-row:last-child {
+  border: none;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #101c2e;
+  border-top: 1px solid var(--border);
+  z-index: 10;
+}
+
+.nav-inner {
+  max-width: 480px;
+  margin: auto;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 3px;
+}
+
+.nav-item {
+  width: 25%;
+  margin: 0;
+  padding: 7px 2px;
+  background: transparent;
+  color: #8093ad;
+  font-size: 10px;
+}
+
+.nav-icon {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.nav-item.active {
+  color: var(--blue);
+}
+
+footer {
+  text-align: center;
+  color: #657991;
+  font-size: 10px;
+  padding: 25px 0 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div>
+    <div class="logo">ESTEIRA <span>ROTATIVA</span></div>
+    <div class="subtitle">PROJETO INTEGRADOR · AUTOMAÇÃO INDUSTRIAL</div>
+  </div>
+  <div class="connection" id="connection">
+    <span class="dot"></span> DEMONSTRAÇÃO
+  </div>
+</header>
+
+<!-- INÍCIO -->
+
+<section class="page active" id="home">
+
+<h2>Painel de controle</h2>
+
+<div class="card">
+  <div class="label">ESTADO OPERACIONAL</div>
+  <div class="state-row">
+    <div class="state" id="state">PARADA</div>
+    <div class="pill" id="statePill">AGUARDANDO</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="stat">
+    <div class="label">TOTAL DE PEÇAS</div>
+    <div class="stat-number" id="total">0</div>
+    <div class="stat-caption">Peças classificadas</div>
+  </div>
+
+  <div class="stat">
+    <div class="label">ÚLTIMO DESTINO</div>
+    <div class="stat-number" id="current">--</div>
+    <div class="stat-caption">Reservatório</div>
+  </div>
+</div>
+
+<div class="section-title">COMANDOS</div>
+
+<div class="card">
+  <button class="btn-start" onclick="startBelt()">▶ INICIAR ESTEIRA</button>
+  <button class="btn-stop" onclick="stopBelt()">■ PARAR ESTEIRA</button>
+</div>
+
+<div class="section-title">MONITORAMENTO DOS SENSORES</div>
+
+<div class="card">
+  <div class="sensor-row">
+    <div class="sensor-left">
+      <div class="sensor-icon">◉</div>
+      Sensor de cor
+    </div>
+    <div class="sensor-value" id="sensorColor">Aguardando leitura</div>
+  </div>
+
+  <div class="sensor-row">
+    <div class="sensor-left">
+      <div class="sensor-icon">↕</div>
+      Sensor de tamanho
+    </div>
+    <div class="sensor-value" id="sensorSize">Aguardando leitura</div>
+  </div>
+
+  <div class="sensor-row">
+    <div class="sensor-left">
+      <div class="sensor-icon">◎</div>
+      Destino
+    </div>
+    <div class="sensor-value" id="sensorDestination">Aguardando leitura</div>
+  </div>
+</div>
+
+<div class="section-title">ÚLTIMA CLASSIFICAÇÃO</div>
+
+<div class="result" id="lastResult">
+  <div class="label">AGUARDANDO PEÇA</div>
+  <div class="result-destination">--</div>
+  <div class="sensor-value">Nenhuma classificação realizada</div>
+</div>
+
+</section>
+
+<!-- PRODUÇÃO -->
+
+<section class="page" id="production">
+
+<h2>Produção</h2>
+
+<div class="card">
+  <div class="label">TOTAL PROCESSADO</div>
+  <div class="stat-number" id="totalProduction">0</div>
+  <div class="stat-caption">Peças classificadas</div>
+</div>
+
+<div class="section-title">RESERVATÓRIOS</div>
+
+<div class="grid">
+
+  <div class="reservoir">
+    <div class="reservoir-name">P1 · PRETO / BAIXA</div>
+    <div class="reservoir-count" id="p1">0</div>
+    <div class="reservoir-rule">Peças</div>
+    <div class="bar-bg"><div class="bar" id="bar1"></div></div>
+  </div>
+
+  <div class="reservoir">
+    <div class="reservoir-name">P2 · PRETO / ALTA</div>
+    <div class="reservoir-count" id="p2">0</div>
+    <div class="reservoir-rule">Peças</div>
+    <div class="bar-bg"><div class="bar" id="bar2"></div></div>
+  </div>
+
+  <div class="reservoir">
+    <div class="reservoir-name">P3 · BRANCO / BAIXA</div>
+    <div class="reservoir-count" id="p3">0</div>
+    <div class="reservoir-rule">Peças</div>
+    <div class="bar-bg"><div class="bar" id="bar3"></div></div>
+  </div>
+
+  <div class="reservoir">
+    <div class="reservoir-name">P4 · BRANCO / ALTA</div>
+    <div class="reservoir-count" id="p4">0</div>
+    <div class="reservoir-rule">Peças</div>
+    <div class="bar-bg"><div class="bar" id="bar4"></div></div>
+  </div>
+
+</div>
+
+<div class="section-title">GRÁFICO DE PRODUÇÃO</div>
+
+<div class="card" id="chart">
+  <div class="empty">Realize classificações para visualizar o gráfico.</div>
+</div>
+
+</section>
+
+<!-- HISTÓRICO -->
+
+<section class="page" id="historyPage">
+
+<h2>Histórico de peças</h2>
+
+<div class="card">
+  <div class="label">PEÇAS REGISTRADAS</div>
+  <div class="stat-number" id="historyTotal">0</div>
+  <div class="stat-caption">Histórico desta sessão</div>
+</div>
+
+<div class="section-title">ÚLTIMAS CLASSIFICAÇÕES</div>
+
+<div class="card" id="history">
+  <div class="empty">Nenhuma peça registrada.</div>
+</div>
+
+<button class="btn-outline" onclick="clearHistory()">LIMPAR HISTÓRICO</button>
+
+</section>
+
+<!-- CONEXÃO -->
+
+<section class="page" id="connectionPage">
+
+<h2>Conexão ESP32</h2>
+
+<div class="card connection-box">
+  <div class="wifi-icon">📡</div>
+  <h3>Comunicação com ESP32</h3>
+  <p style="color:var(--muted);font-size:12px;line-height:1.6;margin-top:10px">
+    Esta área será utilizada para conectar a interface ao controlador da esteira por Wi-Fi.
+  </p>
+
+  <div class="address">Endereço previsto: 192.168.4.1</div>
+
+  <div class="pill" style="display:inline-block;margin-top:14px">
+    AINDA NÃO CONECTADO
+  </div>
+</div>
+
+<div class="section-title">INFORMAÇÕES DO SISTEMA</div>
+
+<div class="card">
+  <div class="rule-row">
+    <span>Controlador</span>
+    <strong>ESP32 DevKit V1</strong>
+  </div>
+  <div class="rule-row">
+    <span>Comunicação planejada</span>
+    <strong>Wi-Fi</strong>
+  </div>
+  <div class="rule-row">
+    <span>Modo atual</span>
+    <strong>Simulação</strong>
+  </div>
+  <div class="rule-row">
+    <span>Estado da conexão</span>
+    <strong style="color:var(--yellow)">Desconectado</strong>
+  </div>
+</div>
+
+<div class="section-title">LÓGICA DE CLASSIFICAÇÃO</div>
+
+<div class="card">
+  <div class="rule-row">
+    <span>Preto + Baixa</span>
+    <strong>P1</strong>
+  </div>
+  <div class="rule-row">
+    <span>Preto + Alta</span>
+    <strong>P2</strong>
+  </div>
+  <div class="rule-row">
+    <span>Branco + Baixa</span>
+    <strong>P3</strong>
+  </div>
+  <div class="rule-row">
+    <span>Branco + Alta</span>
+    <strong>P4</strong>
+  </div>
+</div>
+
+</section>
+
+<!-- SIMULAÇÃO -->
+
+<section class="page" id="testPage">
+
+<h2>Teste de classificação</h2>
+
+<div class="card">
+  <div class="label">SIMULAÇÃO DOS SENSORES</div>
+
+  <label style="font-size:12px">Sensor de cor</label>
+  <select id="colorSelect">
+    <option value="preto">Preto (LOW)</option>
+    <option value="branco">Branco (HIGH)</option>
+  </select>
+
+  <label style="font-size:12px">Sensor de tamanho</label>
+  <select id="sizeSelect">
+    <option value="baixa">Baixa (distância menor que 200)</option>
+    <option value="alta">Alta (distância igual ou maior que 200)</option>
+  </select>
+
+  <button class="btn-blue" onclick="classify()">TESTAR CLASSIFICAÇÃO</button>
+
+  <div id="testResult" style="display:none" class="result">
+    <div class="label">RESULTADO DO TESTE</div>
+    <div class="result-destination" id="testDestination">P1</div>
+    <div id="testDescription" style="font-size:12px"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="label">OBSERVAÇÃO</div>
+  <p style="font-size:12px;color:var(--muted);line-height:1.6">
+    Os testes simulam as leituras dos sensores. Eles não enviam comandos ao motor, ao servo ou ao ESP32.
+  </p>
+</div>
+
+</section>
+
+<footer>
+  ESTEIRA ROTATIVA · PROJETO INTEGRADOR
+</footer>
+
+</div>
+
+<!-- NAVEGAÇÃO -->
+
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-item active" onclick="showPage('home',this)">
+      <span class="nav-icon">⌂</span>Início
+    </button>
+    <button class="nav-item" onclick="showPage('production',this)">
+      <span class="nav-icon">▥</span>Produção
+    </button>
+    <button class="nav-item" onclick="showPage('historyPage',this)">
+      <span class="nav-icon">▤</span>Histórico
+    </button>
+    <button class="nav-item" onclick="showPage('connectionPage',this)">
+      <span class="nav-icon">⌁</span>Conexão
+    </button>
+  </div>
+</nav>
+
+<script>
+let running = false;
+let total = 0;
+
+let counts = {
+  P1: 0,
+  P2: 0,
+  P3: 0,
+  P4: 0
+};
+
+let history = [];
+
+function showPage(page, button) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  button.classList.add('active');
+}
+
+function startBelt() {
+  running = true;
+
+  document.getElementById('state').textContent = 'LIGADA';
+  document.getElementById('state').classList.add('on');
+
+  document.getElementById('statePill').textContent = 'EM OPERAÇÃO';
+  document.getElementById('statePill').classList.add('green');
+}
+
+function stopBelt() {
+  running = false;
+
+  document.getElementById('state').textContent = 'PARADA';
+  document.getElementById('state').classList.remove('on');
+
+  document.getElementById('statePill').textContent = 'AGUARDANDO';
+  document.getElementById('statePill').classList.remove('green');
+}
+
+function classify() {
+  const color = document.getElementById('colorSelect').value;
+  const size = document.getElementById('sizeSelect').value;
+
+  let destination;
+
+  // Mesma lógica de classificação do ESP32
+  if (color === 'preto' && size === 'baixa') {
+    destination = 'P1';
+  } else if (color === 'preto' && size === 'alta') {
+    destination = 'P2';
+  } else if (color === 'branco' && size === 'baixa') {
+    destination = 'P3';
+  } else {
+    destination = 'P4';
+  }
+
+  document.getElementById('testResult').style.display = 'block';
+  document.getElementById('testDestination').textContent = destination;
+  document.getElementById('testDescription').textContent =
+    color.toUpperCase() + ' / ' + size.toUpperCase();
+
+  // Teste de classificação não altera produção.
+}
+
+function registerPiece(color, size, destination) {
+  total++;
+  counts[destination]++;
+
+  const now = new Date();
+  const time = now.toLocaleTimeString('pt-BR');
+
+  history.unshift({
+    color,
+    size,
+    destination,
+    time
+  });
+
+  if (history.length > 30) {
+    history.pop();
+  }
+
+  updateInterface();
+}
+
+function updateInterface() {
+  document.getElementById('total').textContent = total;
+  document.getElementById('totalProduction').textContent = total;
+  document.getElementById('historyTotal').textContent = history.length;
+
+  document.getElementById('p1').textContent = counts.P1;
+  document.getElementById('p2').textContent = counts.P2;
+  document.getElementById('p3').textContent = counts.P3;
+  document.getElementById('p4').textContent = counts.P4;
+
+  const max = Math.max(counts.P1, counts.P2, counts.P3, counts.P4, 1);
+
+  ['P1','P2','P3','P4'].forEach((p, i) => {
+    document.getElementById('bar' + (i + 1)).style.width =
+      (counts[p] / max * 100) + '%';
+  });
+
+  updateChart();
+  updateHistory();
+}
+
+function updateChart() {
+  const chart = document.getElementById('chart');
+
+  if (total === 0) {
+    chart.innerHTML = '<div class="empty">Realize classificações para visualizar o gráfico.</div>';
+    return;
+  }
+
+  const colors = {
+    P1: '#38a5ff',
+    P2: '#a78bfa',
+    P3: '#31d583',
+    P4: '#ffc247'
+  };
+
+  let html = '';
+
+  ['P1','P2','P3','P4'].forEach((p) => {
+    const percent = (counts[p] / total) * 100;
+
+    html += `
+      <div class="chart-row">
+        <div class="chart-label">
+          <span>${p}</span>
+          <span>${counts[p]} peças · ${percent.toFixed(1)}%</span>
+        </div>
+        <div class="chart-track">
+          <div class="chart-fill"
+            style="width:${percent}%;background:${colors[p]}">
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  chart.innerHTML = html;
+}
+
+function updateHistory() {
+  const box = document.getElementById('history');
+
+  if (history.length === 0) {
+    box.innerHTML = '<div class="empty">Nenhuma peça registrada.</div>';
+    return;
+  }
+
+  box.innerHTML = history.map(item => `
+    <div class="history-item">
+      <div>
+        <strong>${item.destination}</strong>
+        <div style="color:var(--muted);margin-top:5px">
+          ${item.color} · ${item.size}
+        </div>
+      </div>
+      <div style="color:var(--muted)">${item.time}</div>
+    </div>
+  `).join('');
+}
+
+function clearHistory() {
+  if (!confirm('Deseja apagar o histórico e zerar os contadores?')) {
+    return;
+  }
+
+  total = 0;
+  counts = {P1:0, P2:0, P3:0, P4:0};
+  history = [];
+
+  document.getElementById('current').textContent = '--';
+  document.getElementById('sensorColor').textContent = 'Aguardando leitura';
+  document.getElementById('sensorSize').textContent = 'Aguardando leitura';
+  document.getElementById('sensorDestination').textContent = 'Aguardando leitura';
+
+  document.getElementById('lastResult').innerHTML = `
+    <div class="label">AGUARDANDO PEÇA</div>
+    <div class="result-destination">--</div>
+    <div class="sensor-value">Nenhuma classificação realizada</div>
+  `;
+
+  updateInterface();
+}
+
+// Demonstração de uma peça processada.
+// A simulação usa a mesma tabela de classificação do ESP32.
+function simulatePiece() {
+  const colors = ['preto', 'branco'];
+  const sizes = ['baixa', 'alta'];
+
+  const color = colors[Math.floor(Math.random() * 2)];
+  const size = sizes[Math.floor(Math.random() * 2)];
+
+  let destination;
+
+  if (color === 'preto' && size === 'baixa') {
+    destination = 'P1';
+  } else if (color === 'preto' && size === 'alta') {
+    destination = 'P2';
+  } else if (color === 'branco' && size === 'baixa') {
+    destination = 'P3';
+  } else {
+    destination = 'P4';
+  }
+
+  document.getElementById('sensorColor').textContent = color.toUpperCase();
+  document.getElementById('sensorSize').textContent = size.toUpperCase();
+  document.getElementById('sensorDestination').textContent = destination;
+
+  document.getElementById('sensorColor').classList.add('detected');
+  document.getElementById('sensorSize').classList.add('detected');
+  document.getElementById('sensorDestination').classList.add('detected');
+
+  document.getElementById('current').textContent = destination;
+
+  document.getElementById('lastResult').innerHTML = `
+    <div class="label">PEÇA CLASSIFICADA</div>
+    <div class="result-destination">${destination}</div>
+    <div style="font-size:12px;color:#c6e9d8">
+      Cor: ${color.toUpperCase()} · Tamanho: ${size.toUpperCase()}
+    </div>
+  `;
+
+  registerPiece(color, size, destination);
+}
+
+// Demonstração automática opcional.
+// Não representa leitura real dos sensores.
+let demoTimer = null;
+
+function startDemo() {
+  if (demoTimer) return;
+
+  startBelt();
+
+  demoTimer = setInterval(() => {
+    if (running) simulatePiece();
+  }, 3000);
+}
+
+function stopDemo() {
+  if (demoTimer) {
+    clearInterval(demoTimer);
+    demoTimer = null;
+  }
+
+  stopBelt();
+}
+
+updateInterface();
+</script>
+
+</body>
+</html>
